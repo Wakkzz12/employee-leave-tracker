@@ -171,14 +171,18 @@ leave-tracker-system/
 ---
 ## MODIFIERS
 
-Members
+Members (Past CSC - 107 SOFTWARE ENGINEERING)
 
 * Joaquin Emmanuel Cabelin (JK1) - PROJECT LEADER / DEVELOPER
 * Sychae Enriquez (DEL1) - Documentarist
 * Cortney Esguerra (DEL1) - Documentarist
 * Dave Dalaguit (DE1) - Documentarist
 
----
+MEMBERS (IT - 101 HUMAN COMPUTER INTERACTION AIDL1)
+* Joaquin Emmanuel Cabelin (AIDL1)
+* Paul John Inso (AIDL1)
+* Richard Salomon (AIDL1)
+--- 
 
 ## Contributing
 

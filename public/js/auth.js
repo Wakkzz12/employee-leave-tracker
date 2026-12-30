@@ -171,13 +171,33 @@ async function handleLogout() {
 /**
  * Check authentication on page load
  */
-function checkAuth() {
-    // If user is already authenticated (session exists), load dashboard
-    if (state.user) {
-        document.getElementById('loginScreen').classList.add('hidden');
-        document.getElementById('dashboardContainer').classList.add('active');
-        loadDashboard();
+async function checkAuth() {
+    try {
+        const result = await AuthAPI.checkAuth();
+
+        // handleLogin checks data.authenticated, so support that shape and a plain user object
+        const data = result.data;
+        const user = data?.user ?? (data?.id ? data : null);
+        const isAuthenticated = result.success && (data?.authenticated ?? !!user);
+
+        if (isAuthenticated && user) {
+            state.user = user;
+
+            document.getElementById('userName').textContent = user.name;
+            document.getElementById('userAvatar').textContent = getInitials(user.name);
+
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('dashboardContainer').classList.add('active');
+            loadDashboard();
+            return;
+        }
+    } catch (error) {
+        console.error('Session restore failed:', error);
     }
+
+    // Not logged in: make sure the login screen is what shows
+    document.getElementById('dashboardContainer').classList.remove('active');
+    document.getElementById('loginScreen').classList.remove('hidden');
 }
 
 function initPasswordToggle(toggleId, inputId) {
