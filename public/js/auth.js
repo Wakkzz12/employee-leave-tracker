@@ -89,7 +89,7 @@ async function handleRegister(e) {
  */
 async function handleLogin(e) {
     e.preventDefault();
-    
+
     const email = document.getElementById('loginEmail').value.trim();
     const password = document.getElementById('loginPassword').value;
 
@@ -99,50 +99,17 @@ async function handleLogin(e) {
     }
 
     try {
-        console.log('Starting login process...');
-        
-        // IMPORTANT: Get CSRF token first
         await getCsrfToken();
-        
-        // Wait a bit for cookie to be set
-        await new Promise(resolve => setTimeout(resolve, 200));
-
-        // Now login
         const result = await AuthAPI.login(email, password);
 
-        console.log('Login result:', result);
-
         if (result.success) {
-            // Save user to state
-            state.user = result.data.user;
-            
-            console.log('User authenticated:', state.user);
-            
-            // Update UI
-            document.getElementById('userName').textContent = result.data.user.name;
-            document.getElementById('userAvatar').textContent = getInitials(result.data.user.name);
-            
-            // Show dashboard
-            document.getElementById('loginScreen').classList.add('hidden');
-            document.getElementById('dashboardContainer').classList.add('active');
-            
-            // Verify authentication before loading dashboard
-            const authCheck = await AuthAPI.checkAuth();
-            console.log('Auth check after login:', authCheck);
-            
-            if (authCheck.success && authCheck.data.authenticated) {
-                // Load dashboard data
-                loadDashboard();
-            } else {
-                console.error('Authentication verification failed');
-                showError('loginError', 'Authentication failed. Please try again.');
-                // Reload page to reset state
-                setTimeout(() => location.reload(), 2000);
-            }
-        } else {
-            const message = result.error?.message || 'Login failed. Please check your credentials.';
-            showError('loginError', message);
+            // Reload to get a fresh CSRF token; checkAuth() then opens the dashboard
+            location.reload();
+            return;
         }
+
+        const message = result.error?.message || 'Login failed. Please check your credentials.';
+        showError('loginError', message);
     } catch (error) {
         console.error('Login error:', error);
         showError('loginError', 'An error occurred. Please try again.');
@@ -157,14 +124,15 @@ async function handleLogout() {
         return;
     }
 
-    await AuthAPI.logout();
-    
-    // Clear state
-    state.user = null;
-    state.employees = [];
-    state.leaves = [];
-    
-    // Reload page
+    const result = await AuthAPI.logout();
+
+    // 401 means already logged out, so that's fine
+    if (!result.success && result.status !== 401) {
+        console.error('Logout failed:', result);
+        alert(`Logout failed (status ${result.status}). Refresh the page and try again.`);
+        return;
+    }
+
     location.reload();
 }
 

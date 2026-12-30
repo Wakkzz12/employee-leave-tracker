@@ -34,39 +34,37 @@ class AuthController extends Controller
     }
 
     public function login(Request $request)
-    {
-        $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
-        ]);
+{
+    $request->validate([
+        'email' => 'required|email',
+        'password' => 'required',
+    ]);
 
-        if (!Auth::attempt($request->only('email', 'password'), true)) {
-            throw ValidationException::withMessages([
-                'email' => ['The provided credentials are incorrect.'],
-            ]);
-        }
-
-        $user = Auth::user();
-        
-        // Regenerate session to prevent fixation attacks
-        $request->session()->regenerate();
-        $token = $user->createToken('auth_token')->plainTextToken;
-        
-        return response()->json([
-            'message' => 'Login successful',
-            'user' => $user,
-            'token' => $token
+    // No "true" here, so the browser won't remember the login
+    if (!Auth::guard('web')->attempt($request->only('email', 'password'))) {
+        throw ValidationException::withMessages([
+            'email' => ['The provided credentials are incorrect.'],
         ]);
     }
 
-    public function logout(Request $request)
-    {
-        Auth::logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+    // Regenerate session to prevent fixation attacks
+    $request->session()->regenerate();
 
-        return response()->json([
-            'message' => 'Logout successful'
-        ]);
-    }
+    return response()->json([
+        'message' => 'Login successful',
+        'user' => Auth::guard('web')->user(),
+    ]);
+}
+
+public function logout(Request $request)
+{
+    Auth::guard('web')->logout();
+
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return response()->json([
+        'message' => 'Logout successful'
+    ]);
+}
 }
