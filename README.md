@@ -261,4 +261,4 @@ employee-leave-tracker/
 
 ---
 
-Developed in partial fulfillment of the requirements for IT101 - AIDL1, CARAGA STATE UNIVERSITY, 1ST SEM 2026-2027.
+Developed in partial fulfillment of the requirements for IT101 HUMAN COMPUTER INTERACTION - AIDL1, CARAGA STATE UNIVERSITY, 1ST SEM 2026-2027.
