@@ -112,7 +112,7 @@ Each command should print a version number.
 
 ```powershell
 cd C:\
-git clone [https://github.com/Wakkzz12/employee-leave-tracker.git] employee-leave-tracker
+git clone https://github.com/Wakkzz12/employee-leave-tracker.git employee-leave-tracker
 cd employee-leave-tracker
 ```
 
@@ -165,7 +165,7 @@ php artisan config:clear
 php artisan migrate --seed
 ```
 
-This creates the tables and runs the project's database seeders. Use it with the new, empty database created in Step 5.
+This creates the tables, a demo account, and 10 sample employees. Use it with the new, empty database created in Step 5.
 
 ### Step 9: Build the Frontend Assets
 
@@ -192,6 +192,13 @@ When modifying frontend files managed by Vite, run `npm.cmd run dev` in a second
 ## Using the Application
 
 ### Register and Log In
+
+To sign in immediately, use the demo account created in Step 8:
+
+- **Email:** `admin@asiaprobutuan.com`
+- **Password:** `password123`
+
+This account is for local demonstration only. To create your own account instead:
 
 1. On the login page, click **Register here**.
 2. Enter your name, an email address ending in `@asiaprobutuan.com`, and a password of at least 8 characters. Enter the password again to confirm it.
@@ -255,10 +262,10 @@ employee-leave-tracker/
 
 | Name | Role | Contributions |
 | --- | --- | --- |
-| [Joaquin Emmanuel Cabelin] | [SYSTEM MAKER (FRONTEND / BACKEND)] | [TRANSCRIPT AND DOCUMENT IDEA MAKER] |
-| [Paul John Inso] | [RECORDER / DOCUMENTARIST] | [DOCUMENTARIST] |
-| [Richard Salomon] | [RECORDER / DOCUMENTARIST] | [DOCUMENTARIST] |
+| Joaquin Emmanuel Cabelin | System Developer (Frontend and Backend) | Developed the system; prepared the transcript and document concepts |
+| Paul John Inso | Recorder and Documentarist | Prepared the project documentation |
+| Richard Salomon | Recorder and Documentarist | Prepared the project documentation |
 
 ---
 
-Developed in partial fulfillment of the requirements for IT101 HUMAN COMPUTER INTERACTION - AIDL1, CARAGA STATE UNIVERSITY, 1ST SEM 2026-2027.
+Developed in partial fulfillment of the requirements for IT101 Human Computer Interaction (AIDL1), Caraga State University, 1st Semester, Academic Year 2026-2027.
